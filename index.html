@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katib AI - مساعد الكتابة بالذكاء الاصطناعي المتقدم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-100px, -100px) rotate(360deg); }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px) rotate(0deg); }
+            50% { transform: translate(0, 15px) rotate(2deg); }
+            100% { transform: translate(0, -0px) rotate(0deg); }
+        }
+        
+        .pulse-ai {
+            animation: pulse-ai 2s infinite;
+        }
+        
+        @keyframes pulse-ai {
+            0% { 
+                box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7);
+                transform: scale(1);
+            }
+            70% { 
+                box-shadow: 0 0 0 15px rgba(79, 70, 229, 0);
+                transform: scale(1.05);
+            }
+            100% { 
+                box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+                transform: scale(1);
+            }
+        }
+        
+        .typing-demo {
+            width: 22ch;
+            animation: typing 2s steps(22), blink .5s step-end infinite alternate;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+        }
+        
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tool-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .writing-area {
+            min-height: 200px;
+            max-height: 400px;
+            transition: all 0.3s ease;
+        }
+        
+        .writing-area:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .chat-message {
+            animation: messageSlide 0.3s ease-out;
+        }
+        
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+            border-radius: 3px;
+            animation: progress 2s ease-in-out infinite;
+        }
+        
+        @keyframes progress {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.6s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(79, 70, 229, 0.7), 0 0 20px rgba(79, 70, 229, 0.5);
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل المحسن -->
+    <header class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-gray-200">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="text-2xl font-bold text-indigo-600 flex items-center bounce-in">
+                    <i class="fas fa-pen-fancy mr-2 text-indigo-500"></i>
+                    Katib<span class="text-orange-500 neon-text">AI</span>
+                </div>
+                <div class="hidden md:flex space-x-6 space-x-reverse">
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition-all duration-300 font-medium relative group">
+                        الرئيسية
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition-all duration-300 font-medium relative group">
+                        أدوات الكتابة
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition-all duration-300 font-medium relative group">
+                        القوالب
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition-all duration-300 font-medium relative group">
+                        المساعد الشخصي
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <button class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-5 py-2.5 rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 flex items-center shadow-lg pulse-ai glow">
+                    <i class="fas fa-robot mr-2"></i>ابدأ الكتابة
+                </button>
+                <button class="p-2.5 text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all duration-300">
+                    <i class="fas fa-user text-xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- قسم البطل المحسن -->
+    <section class="gradient-bg text-white py-24 relative overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center relative z-10">
+            <div class="md:w-1/2 mb-12 md:mb-0 fade-in-up">
+                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    مساعد الكتابة
+                    <span class="gradient-text block">الذكي المتقدم</span>
+                </h1>
+                <p class="text-xl mb-8 opacity-90 leading-relaxed">اكتشف قوة الذكاء الاصطناعي في تحسين كتابتك وإبداعك. منصة متكاملة تجعل منك كاتباً محترفاً</p>
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <span class="glass-effect px-4 py-2 rounded-full text-sm backdrop-blur-sm">إنشاء محتوى ذكي</span>
+                    <span class="glass-effect px-4 py-2 rounded-full text-sm backdrop-blur-sm">تحليل النصوص متقدم</span>
+                    <span class="glass-effect px-4 py-2 rounded-full text-sm backdrop-blur-sm">ترجمة ذكية</span>
+                    <span class="glass-effect px-4 py-2 rounded-full text-sm backdrop-blur-sm">توليد أفكار إبداعية</span>
+                </div>
+                <div class="flex space-x-4 space-x-reverse flex-wrap gap-4">
+                    <button class="bg-white text-indigo-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 shadow-lg flex items-center group">
+                        <i class="fas fa-bolt mr-3 group-hover:rotate-12 transition-transform"></i> جرب الآن مجاناً
+                    </button>
+                    <button class="glass-effect border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1 flex items-center group">
+                        <i class="fas fa-play-circle mr-3 group-hover:scale-110 transition-transform"></i> شاهد الفيديو
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center fade-in-up" style="animation-delay: 0.2s">
+                <div class="relative">
+                    <div class="relative w-96 h-96 glass-effect rounded-3xl flex items-center justify-center floating shadow-2xl">
+                        <i class="fas fa-feather-alt text-9xl text-white/90"></i>
+                        <div class="absolute -top-4 -right-4 bg-orange-500 text-white rounded-2xl w-20 h-20 flex items-center justify-center animate-pulse shadow-lg">
+                            <i class="fas fa-brain text-3xl"></i>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-green-500 text-white rounded-2xl p-4 shadow-lg transform rotate-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-chart-line mr-3 text-xl"></i>
+                            <span class="font-bold">+85% إنتاجية</span>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 bg-purple-500 text-white rounded-2xl p-4 shadow-lg transform -rotate-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-users mr-3 text-xl"></i>
+                            <span class="font-bold">+10,000 كاتب</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- موجات متحركة -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-16">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="fill-white"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="fill-white"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="fill-white"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- إحصائيات سريعة محسنة -->
+    <section class="py-16 bg-white relative -mt-1">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-2xl text-center transform hover:-translate-y-2 transition-all duration-300 shadow-lg border border-indigo-100">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-4 mx-auto shadow-inner">
+                        <i class="fas fa-file-alt text-3xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-indigo-700 mb-2">25,847</h3>
+                    <p class="text-gray-600 font-medium">مستند مكتوب</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-teal-50 p-8 rounded-2xl text-center transform hover:-translate-y-2 transition-all duration-300 shadow-lg border border-green-100">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-4 mx-auto shadow-inner">
+                        <i class="fas fa-lightbulb text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-green-700 mb-2">14,256</h3>
+                    <p class="text-gray-600 font-medium">فكرة مولدة</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-2xl text-center transform hover:-translate-y-2 transition-all duration-300 shadow-lg border border-purple-100">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-4 mx-auto shadow-inner">
+                        <i class="fas fa-language text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-purple-700 mb-2">8,932</h3>
+                    <p class="text-gray-600 font-medium">ترجمة ذكية</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 p-8 rounded-2xl text-center transform hover:-translate-y-2 transition-all duration-300 shadow-lg border border-orange-100">
+                    <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mb-4 mx-auto shadow-inner">
+                        <i class="fas fa-star text-3xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-orange-700 mb-2">4.9/5</h3>
+                    <p class="text-gray-600 font-medium">تقييم المستخدمين</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أدوات الكتابة المحسنة -->
+    <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">أدوات الكتابة الذكية</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">اختر من بين مجموعة أدواتنا المتقدمة المدعومة بالذكاء الاصطناعي لتعزيز إبداعك</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- أداة إنشاء المحتوى -->
+                <div class="tool-card bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 group cursor-pointer">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-pencil-alt text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-4">إنشاء المحتوى الذكي</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">أنشئ مقالات، منشورات، إعلانات ومحتوى متميز باستخدام الذكاء الاصطناعي المتقدم</p>
+                        <button class="w-full bg-indigo-600 text-white py-3.5 rounded-xl font-bold hover:bg-indigo-700 transition-all duration-300 flex items-center justify-center group/btn">
+                            <span>استخدم الأداة</span>
+                            <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- أداة تحسين النصوص -->
+                <div class="tool-card bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 group cursor-pointer">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-magic text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-4">تحسين النصوص المتقدم</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">حسن أسلوب كتابتك، صحح الأخطاء وحسن البنية النصية باستخدام خوارزميات متقدمة</p>
+                        <button class="w-full bg-green-600 text-white py-3.5 rounded-xl font-bold hover:bg-green-700 transition-all duration-300 flex items-center justify-center group/btn">
+                            <span>استخدم الأداة</span>
+                            <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- أداة الترجمة الذكية -->
+                <div class="tool-card bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 group cursor-pointer">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-language text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-4">الترجمة الذكية</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">ترجمة ذكية تحافظ على المعنى والسياق الأصلي للنص باستخدام شبكات عصبية متقدمة</p>
+                        <button class="w-full bg-purple-600 text-white py-3.5 rounded-xl font-bold hover:bg-purple-700 transition-all duration-300 flex items-center justify-center group/btn">
+                            <span>استخدم الأداة</span>
+                            <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- أداة توليد الأفكار -->
+                <div class="tool-card bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 group cursor-pointer">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-lightbulb text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-4">توليد الأفكار الإبداعية</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">اكتشف أفكاراً إبداعية لمواضيع كتابتك ومشاريعك باستخدام خوارزميات توليد مبتكرة</p>
+                        <button class="w-full bg-orange-600 text-white py-3.5 rounded-xl font-bold hover:bg-orange-700 transition-all duration-300 flex items-center justify-center group/btn">
+                            <span>استخدم الأداة</span>
+                            <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- أداة تحليل المشاعر -->
+                <div class="tool-card bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 group cursor-pointer">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-heart text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-4">تحليل المشاعر المتقدم</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">حلل المشاعر والأسلوب في نصوصك وعدلها حسب الحاجة باستخدام نماذج لغوية متقدمة</p>
+                        <button class="w-full bg-red-600 text-white py-3.5 rounded-xl font-bold hover:bg-red-700 transition-all duration-300 flex items-center justify-center group/btn">
+                            <span>استخدم الأداة</span>
+                            <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- أداة تلخيص النصوص -->
+                <div class="tool-card bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 group cursor-pointer">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-compress text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-4">تلخيص النصوص الذكي</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">لخص النصوص الطويلة إلى نقاط رئيسية مع الحفاظ على المعنى باستخدام خوارزميات استخراج متقدمة</p>
+                        <button class="w-full bg-blue-600 text-white py-3.5 rounded-xl font-bold hover:bg-blue-700 transition-all duration-300 flex items-center justify-center group/btn">
+                            <span>استخدم الأداة</span>
+                            <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- محرر الكتابة الذكي المحسن -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">محرر الكتابة الذكي المتقدم</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">جرب محررنا الذكي المدعوم بالذكاء الاصطناعي لتحسين كتابتك بشكل فوري</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200">
+                <div class="p-8 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-indigo-50">
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-indigo-600 text-white px-6 py-3 rounded-xl text-sm font-bold flex items-center hover:bg-indigo-700 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg">
+                            <i class="fas fa-robot mr-2"></i> تحسين النص الذكي
+                        </button>
+                        <button class="bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-xl text-sm font-bold flex items-center hover:bg-gray-50 transition-all duration-300 transform hover:-translate-y-0.5 shadow">
+                            <i class="fas fa-bolt mr-2"></i> اقتراحات ذكية
+                        </button>
+                        <button class="bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-xl text-sm font-bold flex items-center hover:bg-gray-50 transition-all duration-300 transform hover:-translate-y-0.5 shadow">
+                            <i class="fas fa-chart-line mr-2"></i> تحليل الأسلوب
+                        </button>
+                        <button class="bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-xl text-sm font-bold flex items-center hover:bg-gray-50 transition-all duration-300 transform hover:-translate-y-0.5 shadow">
+                            <i class="fas fa-language mr-2"></i> ترجمة ذكية
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- منطقة الكتابة -->
+                        <div class="fade-in-up">
+                            <h3 class="font-black text-2xl mb-4 text-gray-800 flex items-center">
+                                <i class="fas fa-edit mr-3 text-indigo-500"></i> اكتب نصك هنا:
+                            </h3>
+                            <div class="border-2 border-gray-300 rounded-2xl p-6 bg-white shadow-inner transition-all duration-300 focus-within:border-indigo-500 focus-within:shadow-lg">
+                                <textarea id="writingInput" class="w-full h-72 p-4 focus:outline-none writing-area resize-none text-lg" placeholder="ابدأ بكتابة نصك هنا..."></textarea>
+                            </div>
+                            <div class="flex justify-between items-center mt-4">
+                                <div class="text-sm text-gray-500 flex items-center">
+                                    <i class="fas fa-font mr-2"></i>
+                                    <span id="wordCount">0</span> كلمة
+                                </div>
+                                <button id="analyzeText" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 rounded-xl font-bold hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg flex items-center">
+                                    <i class="fas fa-brain mr-2"></i> تحليل النص الذكي
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- النتائج والتحليلات -->
+                        <div class="fade-in-up" style="animation-delay: 0.2s">
+                            <h3 class="font-black text-2xl mb-4 text-gray-800 flex items-center">
+                                <i class="fas fa-chart-bar mr-3 text-green-500"></i> التحليلات والاقتراحات:
+                            </h3>
+                            <div class="border-2 border-gray-300 rounded-2xl p-6 bg-gray-50 h-72 overflow-y-auto shadow-inner">
+                                <div id="analysisResults" class="space-y-4">
+                                    <div class="text-center py-12 text-gray-500">
+                                        <i class="fas fa-comment-dots text-5xl mb-4 opacity-30"></i>
+                                        <p class="text-lg">ستظهر النتائج هنا بعد تحليل النص</p>
+                                        <p class="text-sm mt-2">استخدم زر "تحليل النص الذكي" لبدء التحليل</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+                                <button id="improveText" class="bg-gradient-to-r from-green-600 to-teal-600 text-white px-4 py-3 rounded-xl font-bold hover:from-green-700 hover:to-teal-700 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg flex items-center justify-center text-sm">
+                                    <i class="fas fa-magic mr-2"></i> تحسين النص
+                                </button>
+                                <button id="summarizeText" class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-4 py-3 rounded-xl font-bold hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg flex items-center justify-center text-sm">
+                                    <i class="fas fa-compress mr-2"></i> تلخيص النص
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المساعد الذكي المحسن -->
+    <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">مساعد الكتابة الذكي المتقدم</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">تحدث مع مساعدنا الذكي للحصول على مساعدة فورية في الكتابة والإبداع</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200">
+                <div class="p-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-robot text-3xl text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-xl">مساعد Katib AI المتقدم</h3>
+                            <p class="text-sm opacity-90">كيف يمكنني مساعدتك في الكتابة اليوم؟</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 space-x-reverse">
+                        <button class="bg-white/20 p-3 rounded-xl hover:bg-white/30 transition-all duration-300 transform hover:scale-110">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="bg-white/20 p-3 rounded-xl hover:bg-white/30 transition-all duration-300 transform hover:scale-110">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6 h-80 overflow-y-auto bg-gradient-to-b from-gray-50 to-white" id="chatMessages">
+                    <div class="flex justify-start mb-4 chat-message">
+                        <div class="bg-white rounded-2xl p-5 max-w-xs md:max-w-md shadow-lg border border-gray-200">
+                            <p class="font-medium">مرحباً! أنا مساعد Katib AI الذكي المتقدم. يمكنني مساعدتك في:</p>
+                            <ul class="list-disc list-inside mt-3 text-sm text-gray-600 space-y-1">
+                                <li>إنشاء أفكار إبداعية للمواضيع</li>
+                                <li>تحسين أسلوب الكتابة واللغة</li>
+                                <li>تصحيح الأخطاء اللغوية والنحوية</li>
+                                <li>توليد محتوى إبداعي وفريد</li>
+                                <li>تحليل النصوص وتقديم اقتراحات</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 border-t border-gray-200 bg-white">
+                    <div class="flex mb-4 overflow-x-auto pb-2">
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl text-sm font-medium flex-shrink-0 mr-3 hover:bg-gray-200 transition-all duration-300 transform hover:-translate-y-0.5 chat-suggestion">
+                            <i class="fas fa-lightbulb mr-2"></i> اقترح أفكار لمقال
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl text-sm font-medium flex-shrink-0 mr-3 hover:bg-gray-200 transition-all duration-300 transform hover:-translate-y-0.5 chat-suggestion">
+                            <i class="fas fa-pencil-alt mr-2"></i> صحح هذا النص
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl text-sm font-medium flex-shrink-0 mr-3 hover:bg-gray-200 transition-all duration-300 transform hover:-translate-y-0.5 chat-suggestion">
+                            <i class="fas fa-star mr-2"></i> حسّن أسلوبي
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl text-sm font-medium flex-shrink-0 hover:bg-gray-200 transition-all duration-300 transform hover:-translate-y-0.5 chat-suggestion">
+                            <i class="fas fa-question mr-2"></i> أساعدني في الكتابة
+                        </button>
+                    </div>
+                    <div class="flex">
+                        <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا أو اختر من الاقتراحات أعلاه..." class="flex-1 border-2 border-gray-300 rounded-l-2xl px-5 py-4 focus:outline-none focus:border-indigo-500 text-lg">
+                        <button id="sendMessage" class="bg-indigo-600 text-white px-6 py-4 rounded-r-2xl hover:bg-indigo-700 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center shadow-lg">
+                            <i class="fas fa-paper-plane text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم القوالب الجاهزة المحسن -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">قوالب كتابة جاهزة</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">اختر من بين قوالبنا الجاهزة المدعومة بالذكاء الاصطناعي لتبدأ كتابتك بسرعة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl p-8 shadow-2xl transform hover:-translate-y-3 transition-all duration-500 group">
+                    <i class="fas fa-newspaper text-4xl mb-6 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-2xl font-black mb-3">مقالات متقدمة</h3>
+                    <p class="opacity-90 mb-6 leading-relaxed">قوالب جاهزة لكتابة مقالات احترافية بمختلف المجالات والتخصصات</p>
+                    <button class="bg-white text-indigo-600 px-6 py-3 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 w-full flex items-center justify-center group/btn">
+                        <span>استخدم القالب</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-500 to-teal-600 text-white rounded-2xl p-8 shadow-2xl transform hover:-translate-y-3 transition-all duration-500 group">
+                    <i class="fas fa-ad text-4xl mb-6 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-2xl font-black mb-3">إعلانات مبدعة</h3>
+                    <p class="opacity-90 mb-6 leading-relaxed">نصوص إعلانية جذابة ومؤثرة لتعزيز حملاتك التسويقية</p>
+                    <button class="bg-white text-green-600 px-6 py-3 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 w-full flex items-center justify-center group/btn">
+                        <span>استخدم القالب</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-500 to-pink-600 text-white rounded-2xl p-8 shadow-2xl transform hover:-translate-y-3 transition-all duration-500 group">
+                    <i class="fas fa-envelope text-4xl mb-6 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-2xl font-black mb-3">رسائل بريدية</h3>
+                    <p class="opacity-90 mb-6 leading-relaxed">تصاميم رسائل بريدية فعالة لتحسين التواصل مع عملائك</p>
+                    <button class="bg-white text-purple-600 px-6 py-3 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 w-full flex items-center justify-center group/btn">
+                        <span>استخدم القالب</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-500 to-red-600 text-white rounded-2xl p-8 shadow-2xl transform hover:-translate-y-3 transition-all duration-500 group">
+                    <i class="fas fa-file-contract text-4xl mb-6 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-2xl font-black mb-3">عروض تقديمية</h3>
+                    <p class="opacity-90 mb-6 leading-relaxed">نصوص لعروض تقديمية مؤثرة تجذب انتباه جمهورك</p>
+                    <button class="bg-white text-orange-600 px-6 py-3 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 w-full flex items-center justify-center group/btn">
+                        <span>استخدم القالب</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover/btn:-translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة المحسن -->
+    <footer class="bg-gradient-to-b from-gray-900 to-black text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="text-2xl font-black text-white mb-6 flex items-center">
+                        <i class="fas fa-pen-fancy mr-3 text-indigo-400"></i>
+                        Katib<span class="text-orange-400">AI</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">منصة الكتابة الذكية التي تستخدم الذكاء الاصطناعي لتعزيز إبداعك وإنتاجيتك في عالم المحتوى.</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="bg-gray-800 w-12 h-12 rounded-xl flex items-center justify-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 w-12 h-12 rounded-xl flex items-center justify-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 w-12 h-12 rounded-xl flex items-center justify-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-black mb-6 text-white">الأدوات المتقدمة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> إنشاء المحتوى الذكي
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> تحسين النصوص المتقدم
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> الترجمة الذكية
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> توليد الأفكار الإبداعية
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-black mb-6 text-white">الدعم والمساعدة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> الأسئلة الشائعة
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> الدروس التعليمية
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> الاتصال بنا
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
+                            <i class="fas fa-chevron-left mr-2 text-xs group-hover:translate-x-1 transition-transform"></i> الشروط والأحكام
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-black mb-6 text-white">النشرة البريدية</h4>
+                    <p class="text-gray-400 mb-6">اشترك للحصول على نصائح كتابة وأدوات جديدة مباشرة إلى بريدك</p>
+                    <div class="flex">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="flex-1 bg-gray-800 border border-gray-700 rounded-l-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white">
+                        <button class="bg-indigo-600 text-white px-5 py-3 rounded-r-xl hover:bg-indigo-700 transition-all duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>جميع الحقوق محفوظة © 2025  YWP. تم التطوير باستخدام أحدث تقنيات الذكاء الاصطناعي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript المحسن -->
+    <script>
+        // بيانات النماذج والردود المتقدمة
+        const writingTemplates = {
+            article: {
+                title: "قالب مقال متقدم",
+                structure: ["مقدمة جذابة", "عنوان رئيسي 1", "محتويات القسم 1", "عنوان رئيسي 2", "محتويات القسم 2", "خاتمة مؤثرة"]
+            },
+            ad: {
+                title: "قالب إعلان مبدع",
+                structure: ["عنوان جذاب", "وصف المنتج/الخدمة", "مزايا رئيسية", "نداء للعمل", "تفاصيل الاتصال"]
+            },
+            email: {
+                title: "قالب رسالة بريدية فعالة",
+                structure: ["تحية مهنية", "مقدمة مختصرة", "المحتوى الرئيسي", "خاتمة", "توقيع"]
+            }
+        };
+
+        // محاكاة ردود المساعد الذكي المتقدمة
+        function getAIResponse(message) {
+            const responses = {
+                "اقترح": "بالطبع! أي مجال تهتم به؟ التقنية، الصحة، التعليم، التسويق، السفر، أم شيء آخر؟",
+                "صحيح": "أرسل النص الذي تريد تصحيحه وسأقوم بتصحيح الأخطاء اللغوية والنحوية وتحسين الصياغة.",
+                "حسّن": "رائع! أرسل النص الذي تريد تحسينه وسأعمل على تحسين أسلوبه وجعله أكثر تأثيراً واحترافية.",
+                "فكرة": "هنا بعض الأفكار الإبداعية للمواضيع:\n1. تأثير الذكاء الاصطناعي على صناعة المحتوى\n2. نصائح متقدمة لتحسين أسلوب الكتابة\n3. مستقبل المحتوى الرقمي في عصر الذكاء الاصطناعي\n4. كيفية كتابة محتوى يجذب الانتباه ويحافظ عليه\nأي فكرة تعجبك؟",
+                "مقال": "لإنشاء مقال متميز، ابدأ ب:\n1. اختيار موضوع مميز وجذاب\n2. البحث عن معلومات موثوقة وشاملة\n3. إنشاء هيكل منطقي ومنظم\n4. كتابة مسودة أولية\n5. المراجعة والتحسين باستخدام أدواتنا الذكية",
+                "إعلان": "لإنشاء إعلان مؤثر:\n1. حدد الجمهور المستهدف بدقة\n2. اختر عنواناً جذاباً ومثيراً للفضول\n3. ركز على فوائد المنتج/الخدمة\n4. استخدم لغة مقنعة وواضحة\n5. أضف نداءً واضحاً للعمل",
+                "default": "أفهم أنك تبحث عن: '" + message + "'. دعني أساعدك في ذلك باستخدام الذكاء الاصطناعي المتقدم! يمكنني مساعدتك في إنشاء المحتوى، تحسين النصوص، توليد الأفكار، والكثير غير ذلك."
+            };
+            
+            const lowerMessage = message.toLowerCase();
+            for (const key in responses) {
+                if (lowerMessage.includes(key)) {
+                    return responses[key];
+                }
+            }
+            return responses.default;
+        }
+
+        // تحليل النص المتقدم
+        function analyzeText(text) {
+            if (!text.trim()) return null;
+            
+            const words = text.split(/\s+/).filter(word => word.length > 0);
+            const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0);
+            const paragraphs = text.split(/\n\s*\n/).filter(para => para.trim().length > 0);
+            
+            // محاكاة تحليل الذكاء الاصطناعي المتقدم
+            const readingTime = Math.ceil(words.length / 200); // دقائق
+            const complexity = words.length > 800 ? "متقدم جداً" : words.length > 500 ? "متقدم" : words.length > 200 ? "متوسط" : "بسيط";
+            
+            // تحليل المشاعر المتقدم (محاكاة)
+            const sentimentScore = Math.random();
+            let sentiment = "محايد";
+            let sentimentIcon = "fa-meh";
+            let sentimentColor = "text-yellow-500";
+            
+            if (sentimentScore > 0.7) {
+                sentiment = "إيجابي جداً";
+                sentimentIcon = "fa-laugh-beam";
+                sentimentColor = "text-green-500";
+            } else if (sentimentScore > 0.5) {
+                sentiment = "إيجابي";
+                sentimentIcon = "fa-smile";
+                sentimentColor = "text-green-400";
+            } else if (sentimentScore < 0.3) {
+                sentiment = "سلبي";
+                sentimentIcon = "fa-frown";
+                sentimentColor = "text-red-500";
+            }
+            
+            // اقتراحات تحسين متقدمة (محاكاة)
+            const suggestions = [];
+            if (words.length < 100) suggestions.push("يمكنك إضافة المزيد من التفاصيل والأمثلة لتوضيح الفكرة");
+            if (sentences.length > 0 && sentences[0].split(/\s+/).length > 25) suggestions.push("جملتك الأولى طويلة، حاول تقسيمها إلى جمل أصغر");
+            if (paragraphs.length < 2) suggestions.push("فكر في تقسيم النص إلى فقرات أكثر لتحسين قابلية القراءة");
+            if (text.includes("أيضا") || text.includes("مثلا")) suggestions.push("حاول استخدام مرادفات أكثر تنوعاً لإثراء النص");
+            
+            // تحليل الكلمات المفتاحية (محاكاة)
+            const commonWords = text.toLowerCase().split(/\s+/).filter(word => word.length > 3);
+            const wordFreq = {};
+            commonWords.forEach(word => {
+                wordFreq[word] = (wordFreq[word] || 0) + 1;
+            });
+            
+            const keywords = Object.entries(wordFreq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5)
+                .map(entry => entry[0]);
+            
+            return {
+                wordCount: words.length,
+                sentenceCount: sentences.length,
+                paragraphCount: paragraphs.length,
+                readingTime,
+                complexity,
+                sentiment,
+                sentimentIcon,
+                sentimentColor,
+                suggestions,
+                keywords
+            };
+        }
+
+        // تحسين النص المتقدم
+        function improveText(text) {
+            if (!text.trim()) return text;
+            
+            // محاكاة تحسين النص بالذكاء الاصطناعي المتقدم
+            const improvements = [
+                "هذا النص جيد ولكن يمكن تحسينه بإضافة المزيد من التفاصيل والأمثلة التوضيحية.",
+                "حاول استخدام عبارات أكثر تأثيراً وجاذبية لجذب انتباه القارئ والحفاظ عليه.",
+                "يمكن تحسين البنية النصية بتقسيم الفقرات بشكل أفضل واستخدام عناوين فرعية.",
+                "استخدم أمثلة عملية وتجارب حقيقية لتوضيح أفكارك الرئيسية وجعلها أكثر واقعية.",
+                "أضف دعوات للعمل واستنتاجات واضحة لجعل النص أكثر تفاعلية وتأثيراً.",
+                "حاول استخدام لغة أكثر دقة واحترافية مع الحفاظ على بساطة وسلاسة العبارات."
+            ];
+            
+            const randomImprovement = improvements[Math.floor(Math.random() * improvements.length)];
+            
+            return `${text}\n\n---\n\n[مقترح تحسين متقدم]: ${randomImprovement}`;
+        }
+
+        // تلخيص النص المتقدم
+        function summarizeText(text) {
+            if (!text.trim()) return text;
+            
+            const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0);
+            if (sentences.length <= 3) return text;
+            
+            // محاكاة تلخيص النص المتقدم (نأخذ الجمل الأكثر أهمية)
+            const importantSentences = [
+                sentences[0], // الجملة الأولى غالباً ما تكون تمهيدية
+                sentences[Math.floor(sentences.length / 2)], // جملة من منتصف النص
+                sentences[sentences.length - 1] // الجملة الأخيرة غالباً ما تكون ختامية
+            ];
+            
+            const summary = importantSentences.filter(s => s).join('. ') + '.';
+            
+            return `الملخص الذكي:\n${summary}`;
+        }
+
+        // إنشاء تأثيرات جسيمات
+        function createParticles(event) {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles-container';
+            particlesContainer.style.position = 'fixed';
+            particlesContainer.style.top = '0';
+            particlesContainer.style.left = '0';
+            particlesContainer.style.width = '100%';
+            particlesContainer.style.height = '100%';
+            particlesContainer.style.pointerEvents = 'none';
+            particlesContainer.style.zIndex = '9999';
+            document.body.appendChild(particlesContainer);
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                const x = event.clientX;
+                const y = event.clientY;
+                
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 5 + 2;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                particlesContainer.appendChild(particle);
+                
+                let opacity = 1;
+                const fadeInterval = setInterval(() => {
+                    opacity -= 0.05;
+                    particle.style.opacity = opacity;
+                    particle.style.transform = `translate(${vx * (1 - opacity) * 20}px, ${vy * (1 - opacity) * 20}px)`;
+                    
+                    if (opacity <= 0) {
+                        clearInterval(fadeInterval);
+                        particle.remove();
+                    }
+                }, 50);
+            }
+            
+            setTimeout(() => {
+                particlesContainer.remove();
+            }, 1000);
+        }
+
+        // إعداد المحرر المتقدم
+        function setupEditor() {
+            const writingInput = document.getElementById('writingInput');
+            const wordCount = document.getElementById('wordCount');
+            const analyzeButton = document.getElementById('analyzeText');
+            const improveButton = document.getElementById('improveText');
+            const summarizeButton = document.getElementById('summarizeText');
+            const analysisResults = document.getElementById('analysisResults');
+            
+            // تحديث عدد الكلمات مع تأثيرات
+            writingInput.addEventListener('input', function() {
+                const text = this.value;
+                const words = text.split(/\s+/).filter(word => word.length > 0);
+                wordCount.textContent = words.length;
+                
+                // تأثير عند الوصول إلى معالم معينة
+                if (words.length === 100 || words.length === 500 || words.length === 1000) {
+                    wordCount.classList.add('text-green-500', 'font-black');
+                    setTimeout(() => {
+                        wordCount.classList.remove('text-green-500', 'font-black');
+                    }, 1000);
+                }
+            });
+            
+            // تحليل النص مع تأثيرات متقدمة
+            analyzeButton.addEventListener('click', function() {
+                const text = writingInput.value;
+                const analysis = analyzeText(text);
+                
+                if (!analysis) {
+                    analysisResults.innerHTML = `
+                        <div class="text-center py-8 text-gray-500 animate-pulse">
+                            <i class="fas fa-exclamation-circle text-4xl mb-4"></i>
+                            <p class="text-lg">يرجى إدخال نص لتحليله</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // تأثير تحميل
+                analysisResults.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="progress-bar w-3/4 mx-auto mb-4"></div>
+                        <p class="text-gray-600">جاري تحليل النص باستخدام الذكاء الاصطناعي...</p>
+                    </div>
+                `;
+                
+                // محاكاة وقت المعالجة
+                setTimeout(() => {
+                    let suggestionsHTML = '';
+                    if (analysis.suggestions.length > 0) {
+                        suggestionsHTML = `
+                            <div class="bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-2xl p-5">
+                                <h4 class="font-black text-yellow-700 mb-3 flex items-center">
+                                    <i class="fas fa-lightbulb mr-2"></i> اقتراحات للتحسين:
+                                </h4>
+                                <ul class="list-disc list-inside text-sm text-yellow-700 space-y-2">
+                                    ${analysis.suggestions.map(suggestion => `<li>${suggestion}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    }
+                    
+                    let keywordsHTML = '';
+                    if (analysis.keywords.length > 0) {
+                        keywordsHTML = `
+                            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-5">
+                                <h4 class="font-black text-blue-700 mb-3 flex items-center">
+                                    <i class="fas fa-tags mr-2"></i> الكلمات المفتاحية:
+                                </h4>
+                                <div class="flex flex-wrap gap-2">
+                                    ${analysis.keywords.map(keyword => `
+                                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${keyword}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    analysisResults.innerHTML = `
+                        <div class="space-y-5 fade-in-up">
+                            <div class="grid grid-cols-2 gap-5">
+                                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-5 text-center border border-blue-200">
+                                    <div class="text-3xl font-black text-blue-600">${analysis.wordCount}</div>
+                                    <div class="text-sm text-blue-700 font-medium">كلمة</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-green-50 to-teal-50 rounded-2xl p-5 text-center border border-green-200">
+                                    <div class="text-3xl font-black text-green-600">${analysis.sentenceCount}</div>
+                                    <div class="text-sm text-green-700 font-medium">جملة</div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-5">
+                                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-5 text-center border border-purple-200">
+                                    <div class="text-3xl font-black text-purple-600">${analysis.readingTime}</div>
+                                    <div class="text-sm text-purple-700 font-medium">دقيقة قراءة</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-5 text-center border border-orange-200">
+                                    <div class="flex items-center justify-center">
+                                        <i class="${analysis.sentimentIcon} ${analysis.sentimentColor} text-2xl mr-2"></i>
+                                        <div class="text-xl font-black ${analysis.sentimentColor}">${analysis.sentiment}</div>
+                                    </div>
+                                    <div class="text-sm text-orange-700 font-medium">المشاعر</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-5 text-center">
+                                <div class="text-xl font-black text-indigo-700">${analysis.complexity}</div>
+                                <div class="text-sm text-indigo-600 font-medium">مستوى التعقيد</div>
+                            </div>
+                            
+                            ${keywordsHTML}
+                            ${suggestionsHTML}
+                        </div>
+                    `;
+                }, 1500);
+            });
+            
+            // تحسين النص مع تأثيرات
+            improveButton.addEventListener('click', function() {
+                const originalText = writingInput.value;
+                if (!originalText.trim()) {
+                    analysisResults.innerHTML = `
+                        <div class="text-center py-8 text-red-500 animate-pulse">
+                            <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                            <p class="text-lg">يرجى إدخال نص لتحسينه</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // تأثير تحميل
+                analysisResults.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="progress-bar w-3/4 mx-auto mb-4"></div>
+                        <p class="text-gray-600">جاري تحسين النص باستخدام الذكاء الاصطناعي...</p>
+                    </div>
+                `;
+                
+                setTimeout(() => {
+                    const improvedText = improveText(originalText);
+                    writingInput.value = improvedText;
+                    
+                    // تحديث عدد الكلمات
+                    const words = improvedText.split(/\s+/).filter(word => word.length > 0);
+                    wordCount.textContent = words.length;
+                    
+                    analysisResults.innerHTML = `
+                        <div class="bg-gradient-to-br from-green-50 to-teal-50 border border-green-200 rounded-2xl p-6 text-center fade-in-up">
+                            <i class="fas fa-check-circle text-green-500 text-5xl mb-4"></i>
+                            <p class="text-green-700 font-black text-xl mb-2">تم تحسين النص بنجاح!</p>
+                            <p class="text-green-600">تمت إضافة اقتراحات تحسين متقدمة في نهاية النص</p>
+                        </div>
+                    `;
+                }, 1500);
+            });
+            
+            // تلخيص النص مع تأثيرات
+            summarizeButton.addEventListener('click', function() {
+                const originalText = writingInput.value;
+                if (!originalText.trim()) {
+                    analysisResults.innerHTML = `
+                        <div class="text-center py-8 text-red-500 animate-pulse">
+                            <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                            <p class="text-lg">يرجى إدخال نص لتلخيصه</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // تأثير تحميل
+                analysisResults.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="progress-bar w-3/4 mx-auto mb-4"></div>
+                        <p class="text-gray-600">جاري تلخيص النص باستخدام الذكاء الاصطناعي...</p>
+                    </div>
+                `;
+                
+                setTimeout(() => {
+                    const summarizedText = summarizeText(originalText);
+                    writingInput.value = summarizedText;
+                    
+                    // تحديث عدد الكلمات
+                    const words = summarizedText.split(/\s+/).filter(word => word.length > 0);
+                    wordCount.textContent = words.length;
+                    
+                    analysisResults.innerHTML = `
+                        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200 rounded-2xl p-6 text-center fade-in-up">
+                            <i class="fas fa-compress text-blue-500 text-5xl mb-4"></i>
+                            <p class="text-blue-700 font-black text-xl mb-2">تم تلخيص النص بنجاح!</p>
+                            <p class="text-blue-600">تم حفظ الملخص الذكي في منطقة الكتابة</p>
+                        </div>
+                    `;
+                }, 1500);
+            });
+        }
+
+        // إعداد الدردشة المتقدمة
+        function setupChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendButton = document.getElementById('sendMessage');
+            const chatSuggestions = document.querySelectorAll('.chat-suggestion');
+            
+            function addMessage(message, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `flex ${isUser ? 'justify-end' : 'justify-start'} mb-5 chat-message`;
+                
+                const messageContent = document.createElement('div');
+                messageContent.className = `rounded-2xl p-5 max-w-xs md:max-w-md shadow-lg ${isUser ? 'bg-indigo-600 text-white' : 'bg-white border border-gray-200'}`;
+                messageContent.innerHTML = `<p class="leading-relaxed">${message}</p>`;
+                
+                messageDiv.appendChild(messageContent);
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    chatInput.value = '';
+                    
+                    // إظهار مؤشر الكتابة المتقدم
+                    const typingIndicator = document.createElement('div');
+                    typingIndicator.className = 'flex justify-start mb-5 chat-message';
+                    typingIndicator.innerHTML = `
+                        <div class="bg-white rounded-2xl p-5 max-w-xs md:max-w-md shadow-lg border border-gray-200">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-indigo-500 rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                                <span class="text-sm text-gray-500 mr-2">جاري الكتابة...</span>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.appendChild(typingIndicator);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // محاكاة وقت معالجة الذكاء الاصطناعي
+                    setTimeout(() => {
+                        chatMessages.removeChild(typingIndicator);
+                        const response = getAIResponse(message);
+                        addMessage(response);
+                        
+                        // تأثير جسيمات عند استلام الرد
+                        createParticles({clientX: window.innerWidth - 100, clientY: window.innerHeight - 100});
+                    }, 1500 + Math.random() * 1000);
+                }
+            }
+            
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // إضافة اقتراحات الدردشة مع تأثيرات
+            chatSuggestions.forEach(button => {
+                button.addEventListener('click', function() {
+                    chatInput.value = this.textContent.trim();
+                    chatInput.focus();
+                    
+                    // تأثير عند النقر على الاقتراح
+                    this.classList.add('bg-indigo-100', 'text-indigo-700');
+                    setTimeout(() => {
+                        this.classList.remove('bg-indigo-100', 'text-indigo-700');
+                    }, 500);
+                });
+            });
+        }
+
+        // إضافة تأثيرات عند التمرير
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر لإضافة تأثيرات
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // تهيئة التطبيق المتقدم
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEditor();
+            setupChat();
+            setupScrollAnimations();
+            
+            // إضافة تأثيرات جسيمات عند النقر على الأزرار المهمة
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.includes('جرب الآن') || button.textContent.includes('استخدم الأداة') || button.textContent.includes('استخدم القالب')) {
+                    button.addEventListener('click', createParticles);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
